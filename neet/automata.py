@@ -171,15 +171,23 @@ class ECA(object):
         :returns: ``True`` if the lattice is valid, otherwise an error is raised
         :raises ValueError: if ``lattice`` is empty
         :raises TypeError: if ``lattice`` is not iterable
-        :raises ValueError: unless :math:`lattice[i] \in \{0,1\}` for all :math:`i`
+        :raises ValueError: unless :math:`lattice[i] \\in \\{0,1\\}` for all :math:`i`
         """
+        # Check if lattice is iterable (this will raise TypeError if not)
+        try:
+            iter(lattice)
+        except TypeError:
+            raise TypeError("'{}' object is not iterable".format(type(lattice).__name__))
+    
+        # Check if lattice is empty
         if len(lattice) == 0:
-            raise(ValueError("lattice is empty"))
-
-        for x in lattice:
-            if x != 0 and x != 1:
-                raise(ValueError("invalid value \"{}\" in lattice".format(x)))
-
+            raise ValueError("lattice is empty")
+    
+        # Check if all values are 0 or 1
+        for value in lattice:
+            if value != 0 and value != 1:
+                raise ValueError('invalid value "{}" in lattice'.format(value))
+    
         return True
 
     def _unsafe_update(self, lattice, index=None):
