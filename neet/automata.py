@@ -73,7 +73,6 @@ class ECA(object):
             raise(TypeError("ECA code is not an int"))
         if 255 < code or code < 0:
             raise(ValueError("invalid ECA code"))
-        self.__code = code
 
     @property
     def boundary(self):
