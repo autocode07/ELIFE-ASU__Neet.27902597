@@ -34,7 +34,7 @@ class ECA(object):
         :param boundary: the boundary conditions for the CA
         :type boundary: tuple or None
         :raises TypeError: if ``code`` is not an instance of int
-        :raises ValueError: if ``code`` is not in :math:`\{0,1,\ldots,255\}`
+        :raises ValueError: if ``code`` is not in :math:`\\{0,1,\\ldots,255\\}`
         :raises TypeError: if ``boundary`` is neither ``None`` or an instance of tuple
         :raises ValueError: if ``boundary`` is a neither ``None`` or a pair of binary states
         """
